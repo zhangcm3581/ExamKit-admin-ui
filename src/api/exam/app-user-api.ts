@@ -38,6 +38,8 @@ export interface AppUserPageQuery extends PageQuery {
   keywords?: string;
   /** 邮箱是否验证 */
   emailVerified?: boolean;
+  /** 按激活科目数量排序：asc 从少到多，desc 从多到少 */
+  activatedSubjectOrder?: "asc" | "desc";
 }
 
 /** 注册用户VO */
@@ -64,6 +66,8 @@ export interface AppUserVO {
   lastLoginRegion?: string;
   /** 语言偏好 */
   locale?: string;
+  /** 已激活科目数（含已过期） */
+  activatedSubjectCount?: number;
   /** 创建时间 */
   createTime: string;
   /** 更新时间 */
