@@ -28,16 +28,28 @@
             <el-option label="已验证" :value="true" />
             <el-option label="未验证" :value="false" />
           </el-select>
+          <el-select
+            v-model="queryParams.activatedSubjectOrder"
+            placeholder="按激活科目排序"
+            clearable
+            class="filter-select filter-select--sort"
+            @change="handleActivatedSubjectOrderChange"
+          >
+            <el-option label="激活科目从多到少" value="desc" />
+            <el-option label="激活科目从少到多" value="asc" />
+          </el-select>
         </div>
       </div>
 
       <el-table
+        ref="tableRef"
         v-loading="loading"
         :data="tableData"
         row-key="id"
         header-cell-class-name="table-header"
         class="user-table"
         stripe
+        @sort-change="handleSortChange"
       >
         <el-table-column label="索引" width="80" align="center">
           <template #default="scope">
@@ -89,6 +101,17 @@
               {{ scope.row.lastLoginRegion }}
             </span>
             <span v-else class="text-secondary">-</span>
+          </template>
+        </el-table-column>
+        <el-table-column
+          label="激活科目"
+          prop="activatedSubjectCount"
+          width="120"
+          align="center"
+          sortable="custom"
+        >
+          <template #default="scope">
+            {{ scope.row.activatedSubjectCount ?? 0 }}
           </template>
         </el-table-column>
         <el-table-column label="账号状态" width="100" align="center">
@@ -185,6 +208,8 @@ const queryParams = reactive<AppUserPageQuery>({
 });
 
 const tableData = ref<AppUserVO[]>();
+const tableRef = ref();
+let syncingSort = false;
 
 // 获取数据
 function fetchData() {
@@ -217,6 +242,30 @@ function handleSearch() {
 function handleQuery() {
   queryParams.pageNum = 1;
   fetchData();
+}
+
+function syncTableSort(order?: "asc" | "desc") {
+  if (!tableRef.value) return;
+  syncingSort = true;
+  if (order === "asc") tableRef.value.sort("activatedSubjectCount", "ascending");
+  else if (order === "desc") tableRef.value.sort("activatedSubjectCount", "descending");
+  else tableRef.value.clearSort();
+  syncingSort = false;
+}
+
+function handleActivatedSubjectOrderChange(value?: "asc" | "desc") {
+  queryParams.activatedSubjectOrder = value || undefined;
+  syncTableSort(queryParams.activatedSubjectOrder);
+  handleQuery();
+}
+
+function handleSortChange(data: { prop: string; order: "ascending" | "descending" | null }) {
+  if (syncingSort || data.prop !== "activatedSubjectCount") return;
+  const next =
+    data.order === "ascending" ? "asc" : data.order === "descending" ? "desc" : undefined;
+  if (queryParams.activatedSubjectOrder === next) return;
+  queryParams.activatedSubjectOrder = next;
+  handleQuery();
 }
 
 // 管理员验证邮箱
@@ -302,6 +351,11 @@ onMounted(() => {
   display: flex;
   gap: 12px;
   align-items: center;
+}
+
+.filter-select--sort {
+  width: 180px;
+  margin-left: 12px;
 }
 
 .user-table {
