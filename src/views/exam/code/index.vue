@@ -325,7 +325,7 @@
 
         <el-form-item label="有效天数" prop="validDays">
           <el-input-number v-model="formData.validDays" :min="1" :max="3650" class="days-input" />
-          <span class="days-hint">默认 365 天（1 年），可自定义，设为 1 方便测试</span>
+          <span class="days-hint">默认 180 天，可自定义，设为 1 方便测试</span>
         </el-form-item>
         <el-form-item label="备注" prop="remark">
           <el-input v-model="formData.remark" type="textarea" :rows="3" placeholder="请输入备注" />
@@ -481,7 +481,7 @@ const formProviderId = ref<number | undefined>(undefined);
 const formData = reactive<any>({
   subjectId: "",
   count: 1,
-  validDays: 365,
+  validDays: 180,
   remark: "",
 });
 
@@ -634,7 +634,7 @@ function handleDialogClose() {
   formRef.value?.resetFields();
   formData.subjectId = "";
   formData.count = 1;
-  formData.validDays = 365;
+  formData.validDays = 180;
   formData.remark = "";
   codesText.value = "";
   generateType.value = "batch";
