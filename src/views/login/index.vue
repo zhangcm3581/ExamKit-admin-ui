@@ -337,12 +337,14 @@
         <span class="dot">·</span>
         <span>专业认证练习平台</span>
       </div>
+      <IcpFooter />
     </div>
   </div>
 </template>
 
 <script setup lang="ts">
 import { defaultSettings } from "@/settings";
+import IcpFooter from "@/components/IcpFooter/index.vue";
 import CommonWrapper from "@/components/CommonWrapper/index.vue";
 import DarkModeSwitch from "@/components/DarkModeSwitch/index.vue";
 

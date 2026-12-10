@@ -2,11 +2,13 @@
   <div class="dashboard-container">
     <AdminDashboard v-if="canViewDashboard" />
     <Greeting v-else />
+    <IcpFooter />
   </div>
 </template>
 
 <script setup lang="ts">
 import { computed } from "vue";
+import IcpFooter from "@/components/IcpFooter/index.vue";
 import { useUserStore } from "@/store/modules/user-store";
 import { DASHBOARD_ROLES } from "@/constants";
 import AdminDashboard from "./components/AdminDashboard.vue";
@@ -25,6 +27,8 @@ const canViewDashboard = computed(() =>
 
 <style lang="scss" scoped>
 .dashboard-container {
+  display: flex;
+  flex-direction: column;
   min-height: calc(100vh - 64px);
   padding: 14px 32px 28px;
   background: #fafafa;
